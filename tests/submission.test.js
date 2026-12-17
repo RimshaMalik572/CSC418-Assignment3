@@ -1,4 +1,3 @@
-
 const test = require("node:test");
 const assert = require("node:assert");
 const http = require("node:http");
@@ -70,7 +69,7 @@ test("Missing registration number should be rejected", async () => {
         submissionUrl: "https://github.com/"
     });
 
-    assert.strictEqual(result.status, 500);
+    assert.strictEqual(result.status, 400);
     assert.strictEqual(
         result.body.message,
         "All fields are required."

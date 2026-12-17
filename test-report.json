@@ -1,9 +1,9 @@
 {
   "repository": "RimshaMalik572/CSC418-Midterm",
   "branch": "main",
-  "commitSHA": "358d670516ea6b5ada2e99018895d509deae7b2c",
-  "pipelineRunID": "44036506775",
-  "executionTimestamp": "2026-11-17T07:09:29.917Z",
+  "commitSHA": "69d2896bf1f8f0c7b3c9c42a8b853ccae0e55caa",
+  "pipelineRunID": "44039926709",
+  "executionTimestamp": "2026-11-17T07:35:57.238Z",
   "tests": [
     {
       "name": "Valid submission should be accepted and saved",
@@ -12,8 +12,8 @@
     },
     {
       "name": "Missing registration number should be rejected",
-      "result": "PASS",
-      "failureMessage": null
+      "result": "FAIL",
+      "failureMessage": "--- duration_ms: 3.110756 type: 'test' location: '/home/runner/work/CSC418-Midterm/CSC418-Midterm/tests/submission.test.js:65:1' failureType: 'testCodeFailure' error: |- Expected values to be strictly equal: 400 !== 500 code: 'ERR_ASSERTION' name: 'AssertionError' expected: 500 actual: 400 operator: 'strictEqual' stack: |- TestContext.<anonymous> (/home/runner/work/CSC418-Midterm/CSC418-Midterm/tests/submission.test.js:73:12) process.processTicksAndRejections (node:internal/process/task_queues:104:5) async Test.run (node:internal/test_runner/test:1409:7) async Test.processPendingSubtests (node:internal/test_runner/test:974:7) ... # Subtest: Invalid submission URL should be rejected"
     },
     {
       "name": "Invalid submission URL should be rejected",
@@ -22,7 +22,7 @@
     }
   ],
   "total": 3,
-  "passed": 3,
-  "failed": 0,
-  "status": "PASS"
+  "passed": 2,
+  "failed": 1,
+  "status": "FAIL"
 }

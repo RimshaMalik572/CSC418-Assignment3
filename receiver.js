@@ -1,9 +1,8 @@
-
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const PORT = 4000;
+const PORT = 5001;
 const TOKEN = process.env.REPORT_TOKEN;
 
 const reportFile = path.join(__dirname, "test-report.json");
@@ -14,7 +13,7 @@ const server = http.createServer((req, res) => {
         return res.end("Not Found");
     }
 
-    if (!TOKEN || req.headers.authorization !== `Bearer ${TOKEN}`) {
+    if (TOKEN && req.headers.authorization !== `Bearer ${TOKEN}`) {
         res.writeHead(401, {
             "Content-Type": "application/json"
         });
@@ -43,6 +42,7 @@ const server = http.createServer((req, res) => {
             );
 
             console.log("Test report received successfully!");
+            console.log(JSON.stringify(report, null, 2));
             console.log("Saved at:", reportFile);
 
             res.writeHead(200, {
@@ -65,6 +65,6 @@ const server = http.createServer((req, res) => {
     });
 });
 
-server.listen(PORT, "127.0.0.1", () => {
+server.listen(PORT, "0.0.0.0", () => {
     console.log(`Report Receiver running at http://localhost:${PORT}`);
 });

@@ -1,0 +1,6 @@
+FROM node:24-bookworm-slim AS node
+
+FROM jenkins/inbound-agent:latest-jdk21
+USER root
+COPY --from=node /usr/local/ /usr/local/
+USER jenkins
