@@ -55,7 +55,7 @@ const server = http.createServer((req, res) => {
                     submissionUrl
                 } = data;
 
-                if (!studentName || !registrationNumber ||
+                if (!studentName || 
                     !assignmentTitle || !submissionUrl) {
                     return sendJSON(res, 400, {
                         message: "All fields are required."
